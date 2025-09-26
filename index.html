@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Geri Sayım</title>
+</head>
+<body style="background:black; color:lime; font-size:40px; text-align:center; margin-top:150px;">
+
+  <div id="countdown"></div>
+
+  <script>
+    // === GERİ SAYIM ===
+    const hedef = new Date();
+    hedef.setDate(hedef.getDate() + 121); // bugünden 121 gün sonrası
+
+    function updateCountdown() {
+      const simdi = new Date();
+      const fark = hedef - simdi;
+
+      if (fark <= 0) {
+        document.getElementById("countdown").innerText = "Süre doldu!";
+        return;
+      }
+
+      const gun = Math.floor(fark / (1000*60*60*24));
+      const saat = Math.floor((fark % (1000*60*60*24)) / (1000*60*60));
+      const dakika = Math.floor((fark % (1000*60*60)) / (1000*60));
+      const saniye = Math.floor((fark % (1000*60)) / 1000);
+
+      document.getElementById("countdown").innerText =
+        gun + " Gün " + saat + " Saat " + dakika + " Dakika " + saniye + " Saniye";
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
